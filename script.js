@@ -1,62 +1,4 @@
-(function initMatrixRain() {
-  const canvas = document.getElementById('matrix-rain');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-
-  const chars =
-    'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン' +
-    'ABCDEFGHIJKLMNOPQRSTUVWXYZ' +
-    '0123456789@#$%^&*()';
-  const charArr = chars.split('');
-
-  let fontSize = 14;
-  let columns;
-  let drops;
-
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    columns = Math.floor(canvas.width / fontSize);
-    drops = Array(columns).fill(1);
-  }
-
-  resize();
-  window.addEventListener('resize', resize);
-
-  function draw() {
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.06)';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.font = fontSize + 'px monospace';
-
-    for (let i = 0; i < drops.length; i++) {
-      const char = charArr[Math.floor(Math.random() * charArr.length)];
-      const x = i * fontSize;
-      const y = drops[i] * fontSize;
-
-      if (Math.random() > 0.5) {
-        ctx.fillStyle = '#00ff41';
-      } else {
-        ctx.fillStyle = '#008f11';
-      }
-
-      if (Math.random() > 0.97) {
-        ctx.fillStyle = '#b0ffb0';
-      }
-
-      ctx.fillText(char, x, y);
-
-      if (y > canvas.height && Math.random() > 0.975) {
-        drops[i] = 0;
-      }
-      drops[i]++;
-    }
-  }
-
-  setInterval(draw, 45);
-})();
-
-
+// Typing Effect
 (function initTypingEffect() {
   const el = document.getElementById('typed-text');
   if (!el) return;
@@ -65,17 +7,16 @@
     'Data Scientist',
     'Machine Learning Engineer',
     'Web Developer',
-    'IIT Madras Student',
-    'Data Analyst',
+    'Data Analyst'
   ];
 
   let phraseIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
-  const typeSpeed = 80;
-  const deleteSpeed = 40;
-  const pauseEnd = 1800;
-  const pauseStart = 400;
+  const typeSpeed = 60;
+  const deleteSpeed = 30;
+  const pauseEnd = 2000;
+  const pauseStart = 500;
 
   function type() {
     const current = phrases[phraseIndex];
@@ -89,7 +30,6 @@
     }
 
     let delay = isDeleting ? deleteSpeed : typeSpeed;
-
     if (!isDeleting && charIndex === current.length) {
       delay = pauseEnd;
       isDeleting = true;
@@ -101,11 +41,10 @@
 
     setTimeout(type, delay);
   }
-
-  setTimeout(type, 600);
+  setTimeout(type, 1000);
 })();
 
-
+// Scroll Reveal for sections
 (function initScrollReveal() {
   const reveals = document.querySelectorAll('.reveal');
   if (!reveals.length) return;
@@ -118,13 +57,13 @@
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.1 }
   );
 
   reveals.forEach((el) => observer.observe(el));
 })();
 
-
+// Navbar highlight
 (function initNavbarHighlight() {
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
@@ -153,7 +92,7 @@
   onScroll();
 })();
 
-
+// Mobile Nav
 (function initMobileNav() {
   const toggle = document.getElementById('nav-toggle');
   const links = document.getElementById('nav-links');
