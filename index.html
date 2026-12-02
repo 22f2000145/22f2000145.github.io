@@ -1,278 +1,221 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atul Pandey | Portfolio</title>
-  <meta name="description"
-    content="Portfolio of Atul Pandey — Data Scientist, ML Engineer & Web Developer. IIT Madras student specializing in analytics, machine learning, and full-stack development." />
-  <meta property="og:title" content="Atul Pandey | Developer Portfolio" />
-  <meta property="og:description" content="Data Science · Machine Learning · Web Development" />
-  <meta property="og:type" content="website" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;600&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atul Pandey · Preprint</title>
+<meta name="description" content="Portfolio of Atul Pandey, Data Scientist, ML Engineer and Web Developer. IIT Madras.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+/* Layout: one preprint sheet on a desk. Title block, abstract, numbered sections, tables, references. */
+:root{
+  --desk:#e7e8ec; --paper:#ffffff; --ink:#1b1c20; --muted:#5d606b; --rule:#c9cbd3;
+  --link:#1f4fbf; --hl:#fff1a8; --code:#f3f4f7;
+  --serif:"Source Serif 4","Latin Modern Roman","Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,"DejaVu Sans Mono",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#0e0f13; --paper:#17181d; --ink:#e4e5ea; --muted:#9a9dab; --rule:#33353f;
+  --link:#8fb0ff; --hl:#4a4320; --code:#20222a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#0e0f13; --paper:#17181d; --ink:#e4e5ea; --muted:#9a9dab; --rule:#33353f;
+  --link:#8fb0ff; --hl:#4a4320; --code:#20222a; color-scheme:dark}
+
+body{background:var(--desk);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px}
+.sheet{position:relative;max-width:780px;margin:0 auto;background:var(--paper);
+  padding:clamp(24px,6vw,72px) clamp(20px,7vw,84px);box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 40px rgba(0,0,0,.08)}
+.stamp{position:absolute;left:clamp(4px,1.6vw,22px);top:180px;writing-mode:vertical-rl;transform:rotate(180deg);
+  font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+@media (max-width:640px){.stamp{display:none}}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+
+/* title block */
+.tb{text-align:center;display:grid;gap:10px;margin-bottom:28px}
+.venue{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(26px,4.4vw,36px);line-height:1.2;font-weight:700;margin:4px 0;text-wrap:balance}
+.auth{font-size:19px}
+.aff{font-size:14px;color:var(--muted);font-style:italic}
+.tblinks{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap;font-family:var(--mono);font-size:13px}
+sup{font-size:.65em;line-height:0}
+
+.abstract{max-width:600px;margin:0 auto 12px;font-size:16px}
+.abstract h2{font-size:15px;text-align:center;margin:0 0 6px;font-weight:700}
+.kw{max-width:600px;margin:0 auto 34px;font-size:15px}
+.kw b{font-weight:600}
+
+h2{font-size:21px;margin:36px 0 10px;font-weight:700}
+h3{font-size:17px;margin:22px 0 6px;font-weight:600}
+h2 .n,h3 .n{display:inline-block;min-width:2.2em}
+p{margin:0 0 12px;text-align:justify;hyphens:auto}
+em{font-style:italic}
+code{font-family:var(--mono);font-size:.82em;background:var(--code);padding:1px 5px;border-radius:3px}
+.cite{font-family:var(--serif);color:var(--link);cursor:pointer}
+
+/* booktabs-style tables */
+.tw{overflow-x:auto;margin:16px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+caption{caption-side:top;text-align:left;font-size:14px;color:var(--muted);padding-bottom:8px}
+caption b{color:var(--ink)}
+th,td{text-align:left;padding:6px 10px;vertical-align:top}
+thead th{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);font-weight:600}
+tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+td.num{text-align:right;font-family:var(--mono);font-size:14px}
+.best{font-weight:700}
+
+
+/* experience timeline as a list of related works */
+.rw{list-style:none;padding:0;margin:8px 0;display:grid;gap:10px}
+.rw li{display:grid;grid-template-columns:2.4em 1fr;gap:0 6px}
+.rw .k{color:var(--muted);font-family:var(--mono);font-size:14px;padding-top:2px}
+
+/* references */
+.refs{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
+.refs li{display:grid;grid-template-columns:2.4em 1fr;gap:0 6px;padding:2px 4px;border-radius:3px;transition:background .3s}
+.refs li.on{background:var(--hl)}
+.refs .k{color:var(--muted)}
+.refs a{word-break:break-all;font-family:var(--mono);font-size:13px}
+
+.bib{position:relative;background:var(--code);border-radius:4px;padding:14px 16px;font-family:var(--mono);font-size:13px;line-height:1.55;overflow-x:auto;white-space:pre;margin:10px 0}
+.copy{position:absolute;right:8px;top:8px;font-family:var(--mono);font-size:12px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:3px;padding:3px 8px;cursor:pointer}
+.foot{border-top:1px solid var(--rule);margin-top:36px;padding-top:10px;font-size:13px;color:var(--muted);display:grid;gap:4px}
+.pg{text-align:center;font-size:13px;color:var(--muted);margin-top:24px}
+</style>
 </head>
-
 <body>
-  <div class="content-wrap">
 
-    <nav id="navbar">
-      <a href="#hero" class="nav-logo">Atul Pandey</a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">☰</button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#certifications">Certifications</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+<article class="sheet">
+  <div class="stamp">atul1226.in/preprint · v2 · 2 Dec 2026 · [cs.LG]</div>
 
-    <header id="hero">
-      <h1 class="hero-name" data-text="ATUL PANDEY">ATUL PANDEY</h1>
-      <p class="hero-tagline">
-        <span id="typed-text"></span><span class="typing-cursor"></span>
-      </p>
-      <p class="hero-subtitle">IIT Madras · Data Science · Machine Learning</p>
+  <header class="tb">
+    <div class="venue">Preprint · Under review by recruiters</div>
+    <h1>Turning Raw Data into Decisions: A Portfolio of Analytics, Machine Learning and Web Systems</h1>
+    <div class="auth">Atul Pandey<sup>1,*</sup></div>
+    <div class="aff"><sup>1</sup>Indian Institute of Technology Madras &nbsp;·&nbsp; Dhanbad, Jharkhand, India</div>
+    <div class="tblinks">
+      <a href="Resume.pdf" target="_blank" rel="noopener">[PDF] Resume</a>
+      <a href="https://github.com/22f2000145" target="_blank" rel="noopener">[Code] GitHub</a>
+      <a href="#bibtex">[Cite]</a>
+    </div>
+  </header>
 
-      <div class="scroll-indicator">↓ SCROLL ↓</div>
-    </header>
+  <section class="abstract">
+    <h2>Abstract</h2>
+    <p>We present Atul Pandey, a Data Science student at IIT Madras with hands-on experience in data analytics, machine learning, ETL pipelines and web development. Across five internships, the subject handled real-world datasets, automated workflows and delivered insights that supported business decisions. We show that the subject reliably turns raw data into useful findings, and builds clean, developer-friendly applications with Python and modern web tools. On a 198K-row text classification task, the method reaches a <b>Macro F1 of 0.83187</b> <span class="cite" data-ref="2">[2]</span>.</p>
+  </section>
+  <p class="kw"><b>Keywords:</b> machine learning, data analytics, ETL, NLP, data engineering, full-stack development, Flask, Vue.js, AWS</p>
 
-    <section id="about" class="reveal">
-      <h2 class="section-title">About Me</h2>
-      <div class="section-divider"></div>
-      <div class="about-content retro-card">
-        <p>
-          I am a <strong>Data Science student at IIT Madras</strong> with hands-on
-          experience in <strong>data analytics, machine learning, ETL pipelines, and web development</strong>.
-          I have worked across multiple internships where I handled real-world datasets,
-          automated workflows, and delivered insights to support business decisions.
-        </p>
-        <p>
-          I enjoy transforming raw data into meaningful insights and building
-          clean, developer-friendly applications using Python and modern web technologies.
-          I believe in the power of data to unlock hidden patterns — much like seeing through the Matrix.
-        </p>
-      </div>
-    </section>
+  <h2 id="intro"><span class="n">1</span>Introduction</h2>
+  <p>Most data never gets looked at closely. The subject of this paper believes that data holds hidden patterns, <em>much like seeing through the Matrix</em>, and that the job of a data scientist is to find them and make them useful. This paper describes the subject's methods (§2), experiments (§3), prior work (§4) and training (§5).</p>
 
-    <section id="skills" class="reveal">
-      <h2 class="section-title">Skills</h2>
-      <div class="section-divider"></div>
-      <div class="skills-grid">
-        <div class="retro-card skill-card">
-          <span class="skill-icon">🧠</span>
-          <h3>Machine Learning</h3>
-          <p>LightGBM, scikit-learn, TF-IDF, Feature Engineering, Classification, NLP</p>
-        </div>
-        <div class="retro-card skill-card">
-          <span class="skill-icon">📊</span>
-          <h3>Data & Analytics</h3>
-          <p>Python, SQL, ETL, Data Scraping, Predictive Modeling, Data Analysis</p>
-        </div>
-        <div class="retro-card skill-card">
-          <span class="skill-icon">🌐</span>
-          <h3>Web Development</h3>
-          <p>Flask, HTML, CSS, Bootstrap, REST APIs, JavaScript, Java</p>
-        </div>
-        <div class="retro-card skill-card">
-          <span class="skill-icon">⚙️</span>
-          <h3>Tools & DevOps</h3>
-          <p>Git, GitHub, Excel, MS Office, VS Code, Jupyter</p>
-        </div>
-      </div>
-    </section>
 
-    <section id="projects" class="reveal">
-      <h2 class="section-title">Projects</h2>
-      <div class="section-divider"></div>
-      <div class="projects-grid">
+  <h2 id="methods"><span class="n">2</span>Methods</h2>
+  <p>The subject's toolkit is summarised in Table 1. Methods are grouped by the stage of the pipeline where they are used.</p>
+  <div class="tw"><table>
+    <caption><b>Table 1.</b> Methods and tools, by area.</caption>
+    <thead><tr><th>Area</th><th>Methods and tools</th></tr></thead>
+    <tbody>
+      <tr><td>Machine learning</td><td>LightGBM, scikit-learn, TF-IDF, feature engineering, classification, NLP</td></tr>
+      <tr><td>Data and analytics</td><td>Python, SQL, ETL, data scraping, predictive modelling, data analysis</td></tr>
+      <tr><td>Web development</td><td>Flask, HTML, CSS, Bootstrap, REST APIs, JavaScript, Java</td></tr>
+      <tr><td>Tools</td><td>Git, GitHub, Excel, MS Office, VS Code, Jupyter</td></tr>
+    </tbody>
+  </table></div>
 
-        <div class="retro-card project-card">
-          <div class="project-header">
-            <h3>🏔️ Trekking Management System (V2)</h3>
-            <span class="project-badge">Full Stack</span>
-          </div>
-          <p class="project-tech">Flask · Vue.js · Celery · Redis · SQLAlchemy</p>
-          <p class="project-desc">
-            Built a full-stack, role-based web application for managing trek bookings, guide assignments, and payment
-            verification.
-            Designed a decoupled architecture with a Flask RESTful backend and Vue.js frontend. Implemented Redis
-            caching,
-            Celery for asynchronous scheduled tasks, and enforced admin-gated role-based access.
-          </p>
-          <a href="https://github.com/22f2000145/Trekking-Management-System-V2" target="_blank" class="project-link">
-            View on GitHub →
-          </a>
-        </div>
+  <h2 id="experiments"><span class="n">3</span>Experiments</h2>
+  <p>We evaluate the subject on four projects across machine learning, analytics and full-stack engineering. Table 2 summarises the results.</p>
+  <div class="tw"><table>
+    <caption><b>Table 2.</b> Projects and reported results. Best reported metric in bold.</caption>
+    <thead><tr><th>Project</th><th>Type</th><th>Stack</th><th style="text-align:right">Result</th></tr></thead>
+    <tbody>
+      <tr><td>Comment Category Prediction <span class="cite" data-ref="2">[2]</span></td><td>ML</td><td>LightGBM, TF-IDF</td><td class="num best">F1 0.83187</td></tr>
+      <tr><td>Trekking Management System V2 <span class="cite" data-ref="1">[1]</span></td><td>Full stack</td><td>Flask, Vue.js, Celery, Redis</td><td class="num">—</td></tr>
+      <tr><td>Hospital Management System <span class="cite" data-ref="3">[3]</span></td><td>Full stack</td><td>Flask, SQLAlchemy</td><td class="num">—</td></tr>
+      <tr><td>Operational Efficiency Optimization <span class="cite" data-ref="4">[4]</span></td><td>Analytics</td><td>Python, forecasting</td><td class="num">—</td></tr>
+    </tbody>
+  </table></div>
 
-        <div class="retro-card project-card">
-          <div class="project-header">
-            <h3>🧠 Comment Category Prediction</h3>
-            <span class="project-badge">Machine Learning</span>
-          </div>
-          <p class="project-tech">Python · LightGBM · scikit-learn · TF-IDF · pandas</p>
-          <p class="project-desc">
-            End-to-end ML pipeline for multi-class text classification on ~198K rows.
-            Engineered features including log transforms, vote ratios, temporal features,
-            and word/character TF-IDF n-grams. Achieved <strong>Macro F1 Score of 0.83187</strong>
-            using LightGBM, tackling severe class imbalance (55% vs 4%) with mixed text
-            and numerical data.
-          </p>
-          <div class="project-stats">
-            <span class="stat">🏆 F1: 0.83187</span>
-            <span class="stat">📁 198K Rows</span>
-            <span class="stat">🤖 LightGBM</span>
-          </div>
-          <a href="https://github.com/22f2000145/Comment-Category-Prediction-using-ML" target="_blank"
-            class="project-link">
-            View on GitHub →
-          </a>
-        </div>
+  <h3><span class="n">3.1</span>Comment Category Prediction</h3>
+  <p>An end-to-end pipeline for multi-class text classification on about 198K rows of mixed text and numeric data. Features include log transforms, vote ratios, temporal features and word- and character-level TF-IDF n-grams. Severe class imbalance (55% vs 4%) was handled during training. LightGBM reached a Macro F1 of <b>0.83187</b> <span class="cite" data-ref="2">[2]</span>.</p>
 
-        <div class="retro-card project-card">
-          <div class="project-header">
-            <h3>🏥 Hospital Management System</h3>
-            <span class="project-badge">Full Stack</span>
-          </div>
-          <p class="project-tech">Flask · SQLAlchemy · Bootstrap</p>
-          <p class="project-desc">
-            Developed a full-stack web application to digitize hospital operations,
-            manage patient records, and centralize administrative workflows.
-            Improved data accuracy and reduced manual errors using a database-driven design.
-          </p>
-          <a href="https://github.com/22f2000145/hospital-management-system-v1" target="_blank" class="project-link">
-            View on GitHub →
-          </a>
-        </div>
+  <h3><span class="n">3.2</span>Trekking Management System V2</h3>
+  <p>A role-based web application for trek bookings, guide assignments and payment verification. The Flask REST backend is decoupled from a Vue.js frontend. Redis provides caching, Celery runs scheduled background jobs, and admin-gated access controls each role <span class="cite" data-ref="1">[1]</span>.</p>
 
-        <div class="retro-card project-card">
-          <div class="project-header">
-            <h3>📊 Operational Efficiency Optimization</h3>
-            <span class="project-badge">Data Analytics</span>
-          </div>
-          <p class="project-tech">Python · Data Analysis · Forecasting</p>
-          <p class="project-desc">
-            Analyzed sales, inventory, and cost data to identify reasons for stagnant profits.
-            Discovered utilization gaps and seasonal trends, and proposed data-driven
-            strategies for demand forecasting and cost optimization.
-          </p>
-          <a href="https://github.com/22f2000145/Capstone_project" target="_blank" class="project-link">
-            View on GitHub →
-          </a>
-        </div>
+  <h3><span class="n">3.3</span>Hospital Management System</h3>
+  <p>A full-stack application that digitises hospital operations, manages patient records and centralises admin workflows. A database-driven design improved data accuracy and cut manual errors <span class="cite" data-ref="3">[3]</span>.</p>
 
-      </div>
-    </section>
+  <h3><span class="n">3.4</span>Operational Efficiency Optimization</h3>
+  <p>An analysis of sales, inventory and cost data to explain stagnant profits. It found utilisation gaps and seasonal trends, and proposed demand forecasting and cost optimisation strategies <span class="cite" data-ref="4">[4]</span>.</p>
 
-    <section id="experience" class="reveal">
-      <h2 class="section-title">Experience</h2>
-      <div class="section-divider"></div>
-      <ul class="timeline">
-        <li>
-          <strong>Data Scraping & ETL Intern</strong>
-          <span class="company"> — Vanel Tech India Pvt. Ltd.</span>
-          <p class="exp-desc">
-            Automated data extraction and ETL pipelines, ensured data confidentiality,
-            and prepared analytical reports for internal teams.
-          </p>
-        </li>
-        <li>
-          <strong>Data Analytics Intern</strong>
-          <span class="company"> — Eat English</span>
-          <p class="exp-desc">
-            Tracked student engagement metrics, analyzed learning patterns,
-            and supported customized learning path generation.
-          </p>
-        </li>
-        <li>
-          <strong>Data Analytics Intern</strong>
-          <span class="company"> — College Dunia</span>
-          <p class="exp-desc">
-            Built predictive models and analyzed trends to identify opportunities
-            for operational and process improvements.
-          </p>
-        </li>
-        <li>
-          <strong>Data Analytics Intern (Remote)</strong>
-          <span class="company"> — Al Shajarah, Kuwait</span>
-          <p class="exp-desc">
-            Collected and analyzed data from multiple sources and prepared reports
-            to support data-driven decision-making.
-          </p>
-        </li>
-        <li>
-          <strong>QA Intern (Remote)</strong>
-          <span class="company"> — Course Hero</span>
-          <p class="exp-desc">
-            Performed quality assurance on educational content, identified bugs,
-            and collaborated with cross-functional teams to improve platform reliability.
-          </p>
-        </li>
-      </ul>
-    </section>
+  <h2 id="related"><span class="n">4</span>Related Work</h2>
+  <p>The subject's prior work in industry, most recent first:</p>
+  <ul class="rw">
+    <li><span class="k">4.1</span><span><b>Data Scraping &amp; ETL Intern</b>, Vanel Tech India Pvt. Ltd. Automated data extraction and ETL pipelines, kept data confidential, and prepared analytical reports for internal teams.</span></li>
+    <li><span class="k">4.2</span><span><b>Data Analytics Intern</b>, Eat English. Tracked student engagement, analysed learning patterns and supported personalised learning paths.</span></li>
+    <li><span class="k">4.3</span><span><b>Data Analytics Intern</b>, College Dunia. Built predictive models and analysed trends to find process improvements.</span></li>
+    <li><span class="k">4.4</span><span><b>Data Analytics Intern (Remote)</b>, Al Shajarah, Kuwait. Collected and analysed data from many sources and wrote reports for decision-making.</span></li>
+    <li><span class="k">4.5</span><span><b>QA Intern (Remote)</b>, Course Hero. Tested educational content, found bugs and worked with cross-functional teams on platform reliability.</span></li>
+  </ul>
 
-    <section id="education" class="reveal">
-      <h2 class="section-title">Education</h2>
-      <div class="section-divider"></div>
-      <ul class="timeline">
-        <li>
-          <strong>BS in Data Science and Applications</strong>
-          <span class="company"> — Indian Institute of Technology (IIT) Madras | 2022 - 2027</span>
-        </li>
-        <li>
-          <strong>Bachelor of Science in Chemistry</strong>
-          <span class="company"> — Binod Bihari Mahto Koylanchal University, Dhanbad | 2021 - 2024</span>
-        </li>
-        <li>
-          <strong>Intermediate</strong>
-          <span class="company"> — Kids Garden Senior Secondary School, Dhanbad | 2021</span>
-        </li>
-      </ul>
-    </section>
+  <h2 id="training"><span class="n">5</span>Training Data</h2>
+  <div class="tw"><table>
+    <caption><b>Table 3.</b> Education.</caption>
+    <thead><tr><th>Degree</th><th>Institution</th><th style="text-align:right">Years</th></tr></thead>
+    <tbody>
+      <tr><td>BS, Data Science and Applications</td><td>IIT Madras</td><td class="num">2022–2027</td></tr>
+      <tr><td>BSc, Chemistry</td><td>Binod Bihari Mahto Koylanchal University, Dhanbad</td><td class="num">2021–2024</td></tr>
+      <tr><td>Intermediate</td><td>Kids Garden Senior Secondary School, Dhanbad</td><td class="num">2021</td></tr>
+    </tbody>
+  </table></div>
 
-    <section id="certifications" class="reveal">
-      <h2 class="section-title">Certifications</h2>
-      <div class="section-divider"></div>
-      <div class="skills-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
-        <div class="retro-card skill-card"
-          style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
-          <span class="skill-icon">☁️</span>
-          <h3 style="margin-bottom: 5px;">AWS Cloud Foundations</h3>
-          <p style="margin-bottom: 20px;">Amazon Web Services</p>
-          <a href="https://www.credly.com/badges/824bdc60-95c6-4651-aed0-4f8aff80717f/public_url"
-            class="project-link">View Credential</a>
-        </div>
-      </div>
-    </section>
+  <h2 id="ack">Acknowledgements</h2>
+  <p>The subject holds two credentials from Amazon Web Services: <b>AWS Cloud Foundations</b> <span class="cite" data-ref="5">[5]</span> and <b>AWS Academy Graduate, Data Engineering</b> <span class="cite" data-ref="6">[6]</span>.</p>
 
-    <section id="contact" class="reveal">
-      <h2 class="section-title">Contact</h2>
-      <div class="section-divider"></div>
-      <div class="contact-links">
-        <a href="mailto:atul1226@hotmail.com" class="contact-btn">
-          ✉ atul1226@hotmail.com
-        </a>
-        <a href="https://github.com/22f2000145" target="_blank" class="contact-btn">
-          GitHub Profile →
-        </a>
-        <a href="Resume.pdf" download class="resume-btn" id="resume-download">
-          ⬇ Download Resume
-        </a>
-      </div>
-    </section>
+  <h2 id="refs">References</h2>
+  <ol class="refs">
+    <li id="r1"><span class="k">[1]</span><span>Pandey, A. <em>Trekking Management System V2.</em> <a href="https://github.com/22f2000145/Trekking-Management-System-V2" target="_blank" rel="noopener">github.com/22f2000145/Trekking-Management-System-V2</a></span></li>
+    <li id="r2"><span class="k">[2]</span><span>Pandey, A. <em>Comment Category Prediction using ML.</em> <a href="https://github.com/22f2000145/Comment-Category-Prediction-using-ML" target="_blank" rel="noopener">github.com/22f2000145/Comment-Category-Prediction-using-ML</a></span></li>
+    <li id="r3"><span class="k">[3]</span><span>Pandey, A. <em>Hospital Management System V1.</em> <a href="https://github.com/22f2000145/hospital-management-system-v1" target="_blank" rel="noopener">github.com/22f2000145/hospital-management-system-v1</a></span></li>
+    <li id="r4"><span class="k">[4]</span><span>Pandey, A. <em>Operational Efficiency Optimization (Capstone).</em> <a href="https://github.com/22f2000145/Capstone_project" target="_blank" rel="noopener">github.com/22f2000145/Capstone_project</a></span></li>
+    <li id="r5"><span class="k">[5]</span><span>Amazon Web Services. <em>AWS Cloud Foundations</em>, credential. <a href="https://www.credly.com/badges/824bdc60-95c6-4651-aed0-4f8aff80717f/public_url" target="_blank" rel="noopener">credly.com/badges/824bdc60…</a></span></li>
+    <li id="r6"><span class="k">[6]</span><span>AWS Academy. <em>AWS Academy Graduate: Data Engineering</em>, training badge. <a href="https://www.credly.com/badges/a624f2ad-42f1-4947-8cb6-d0c533eda4f1/public_url" target="_blank" rel="noopener">credly.com/badges/a624f2ad…</a></span></li>
+  </ol>
 
-    <footer>
-      <p>© 2026 Atul Pandey · Built with <span class="heart">♥</span> and code</p>
-    </footer>
+  <h2 id="bibtex">Cite this work</h2>
+  <div class="bib" id="bibtxt"><button class="copy" id="copy">Copy</button>@misc{pandey2026portfolio,
+  title  = {Turning Raw Data into Decisions},
+  author = {Pandey, Atul},
+  year   = {2026},
+  school = {IIT Madras},
+  email  = {atul1226@hotmail.com},
+  url    = {https://atul1226.in}
+}</div>
 
+  <div class="foot">
+    <div><sup>*</sup>Corresponding author: <a href="mailto:atul1226@hotmail.com">atul1226@hotmail.com</a></div>
+    <div>© 2026 Atul Pandey. Typeset in Source Serif.</div>
   </div>
+  <div class="pg">1</div>
+</article>
 
-  <script src="script.js"></script>
+<script>
+// citation clicks highlight the matching reference
+document.querySelectorAll('.cite').forEach(c=>c.addEventListener('click',()=>{
+  const r=document.getElementById('r'+c.dataset.ref);if(!r)return;
+  r.scrollIntoView({behavior:'smooth',block:'center'});r.classList.add('on');setTimeout(()=>r.classList.remove('on'),1800);
+}));
+document.getElementById('copy').addEventListener('click',async e=>{
+  const t=document.getElementById('bibtxt').innerText.replace(/^Copy\s*/,'');
+  try{await navigator.clipboard.writeText(t);e.target.textContent='Copied'}catch{
+    const s=getSelection(),rg=document.createRange();rg.selectNodeContents(document.getElementById('bibtxt'));s.removeAllRanges();s.addRange(rg);e.target.textContent='Selected'}
+  setTimeout(()=>e.target.textContent='Copy',1500);
+});
+
+</script>
 </body>
-
 </html>
