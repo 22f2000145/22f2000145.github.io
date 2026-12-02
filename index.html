@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Atul Pandey · Preprint</title>
 <meta name="description" content="Portfolio of Atul Pandey, Data Scientist, ML Engineer and Web Developer. IIT Madras.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -13,20 +13,21 @@ body{margin:0}
 /* Layout: one preprint sheet on a desk. Title block, abstract, numbered sections, tables, references. */
 :root{
   --desk:#e7e8ec; --paper:#ffffff; --ink:#1b1c20; --muted:#5d606b; --rule:#c9cbd3;
-  --link:#1f4fbf; --hl:#fff1a8; --code:#f3f4f7;
+  --link:#1f4fbf; --hl:#fff1a8; --code:#f3f4f7; --pen:#c8312b; --marker:rgba(255,222,40,.55);
+  --hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
   --serif:"Source Serif 4","Latin Modern Roman","Times New Roman",serif;
   --mono:"JetBrains Mono",ui-monospace,"DejaVu Sans Mono",monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --desk:#0e0f13; --paper:#17181d; --ink:#e4e5ea; --muted:#9a9dab; --rule:#33353f;
-  --link:#8fb0ff; --hl:#4a4320; --code:#20222a; color-scheme:dark}}
+  --link:#8fb0ff; --hl:#4a4320; --code:#20222a; --pen:#ff6b5e; --marker:rgba(255,214,10,.28); color-scheme:dark}}
 :root[data-theme="dark"]{
   --desk:#0e0f13; --paper:#17181d; --ink:#e4e5ea; --muted:#9a9dab; --rule:#33353f;
-  --link:#8fb0ff; --hl:#4a4320; --code:#20222a; color-scheme:dark}
+  --link:#8fb0ff; --hl:#4a4320; --code:#20222a; --pen:#ff6b5e; --marker:rgba(255,214,10,.28); color-scheme:dark}
 
 body{background:var(--desk);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.6;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px}
-.sheet{position:relative;max-width:780px;margin:0 auto;background:var(--paper);
+.sheet{position:relative;background:var(--paper);
   padding:clamp(24px,6vw,72px) clamp(20px,7vw,84px);box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 40px rgba(0,0,0,.08)}
 .stamp{position:absolute;left:clamp(4px,1.6vw,22px);top:180px;writing-mode:vertical-rl;transform:rotate(180deg);
   font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
@@ -85,20 +86,88 @@ td.num{text-align:right;font-family:var(--mono);font-size:14px}
 .copy{position:absolute;right:8px;top:8px;font-family:var(--mono);font-size:12px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:3px;padding:3px 8px;cursor:pointer}
 .foot{border-top:1px solid var(--rule);margin-top:36px;padding-top:10px;font-size:13px;color:var(--muted);display:grid;gap:4px}
 .pg{text-align:center;font-size:13px;color:var(--muted);margin-top:24px}
+
+/* (12) page flip: paper on the front, resume on the back */
+.book{max-width:780px;margin:0 auto;perspective:2400px}
+.leaf{display:grid;transition:transform 1s cubic-bezier(.6,.05,.25,1);transform-style:preserve-3d;transform-origin:left center}
+.leaf>.sheet,.leaf>.back{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{transform:rotateY(180deg);background:var(--paper);padding:clamp(20px,5vw,56px);box-shadow:0 12px 40px rgba(0,0,0,.08);display:grid;gap:14px;align-content:start}
+.book.flipped .leaf{transform:rotateY(-180deg)}
+.book.flipped .sheet{visibility:hidden;transition:visibility 0s .5s;max-height:100vh;overflow:hidden}
+.book:not(.flipped) .back{visibility:hidden;transition:visibility 0s .5s;max-height:100vh;overflow:hidden}
+.backbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.backbar h2{margin:0;font-size:19px}
+.btn{font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--code);border:1px solid var(--rule);border-radius:4px;padding:7px 12px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--link);text-decoration:none}
+.pdf{width:100%;height:min(1100px,80vh);border:1px solid var(--rule);background:#fff}
+.pdfnote{font-size:13px;color:var(--muted)}
+.curl{position:absolute;right:0;bottom:0;width:64px;height:64px;border:0;padding:0;cursor:pointer;
+  background:linear-gradient(225deg,var(--desk) 0 50%,var(--code) 50% 100%);box-shadow:-3px -3px 6px rgba(0,0,0,.08);transition:width .25s,height .25s}
+.curl:hover{width:84px;height:84px}
+.curl span{position:absolute;right:6px;bottom:8px;font-family:var(--hand);font-size:17px;color:var(--pen);transform:rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.leaf{transition:none}}
+
+/* (9) citation preview card */
+.cite{position:relative}
+.cc{position:absolute;z-index:5;width:min(300px,calc(100vw - 40px));background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:6px;
+  box-shadow:0 10px 30px rgba(0,0,0,.16);padding:12px 14px;font-size:14px;line-height:1.45;display:grid;gap:6px;
+  opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s;pointer-events:none}
+.cc.on{opacity:1;transform:none;pointer-events:auto}
+.cc .t{font-family:var(--mono);font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.cc .d{color:var(--muted)}
+.cc .m{display:flex;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.cc .lang::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--link);margin-right:5px;vertical-align:0}
+
+/* (7) experience as a falling training-loss curve */
+.chart{margin:18px 0 6px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .ax{stroke:var(--rule);stroke-width:1}
+.chart .grid{stroke:var(--rule);stroke-width:1;stroke-dasharray:2 4}
+.chart path.loss{fill:none;stroke:var(--link);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.8s ease-in-out}
+.chart path.area{fill:var(--link);opacity:.08}
+.chart .pt{transition:opacity .3s,transform .3s;transform-box:fill-box;transform-origin:center}
+.chart .pt circle{fill:var(--paper);stroke:var(--link);stroke-width:2.5}
+.chart .pt.now circle{fill:var(--pen);stroke:var(--pen)}
+.chart text{fill:var(--ink);font-family:var(--serif);font-size:15px}
+.chart .lab{fill:var(--muted);font-family:var(--mono);font-size:12px}
+.chart.wait path.loss{stroke-dashoffset:1}
+.chart.wait .pt{opacity:0;transform:scale(.3)}
+.chart figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.chart figcaption b{color:var(--ink)}
+
+/* (3) highlighter sweep: visible at rest, sweeps in when JS marks it pending then in view */
+.hl{background:linear-gradient(100deg,transparent 0 2%,var(--marker) 4% 96%,transparent 98%) no-repeat 0 60%/100% 78%;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px;color:inherit;transition:background-size .9s cubic-bezier(.6,.1,.2,1)}
+.hl.wait{background-size:0% 78%}
+
+/* (2) reviewer's red-pen margin notes */
+.pen{position:relative;display:inline-block;white-space:nowrap}
+.pen svg{position:absolute;inset:-7px -9px;width:calc(100% + 18px);height:calc(100% + 14px);overflow:visible;pointer-events:none}
+.pen.u svg{inset:auto -2px -8px;height:12px;width:calc(100% + 4px)}
+.pen path{fill:none;stroke:var(--pen);stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke;
+  stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .8s ease-out}
+.pen .note{position:absolute;left:100%;bottom:70%;margin-left:6px;font-family:var(--hand);font-weight:600;font-size:21px;line-height:1;
+  color:var(--pen);white-space:nowrap;transform:rotate(-6deg);transform-origin:left bottom;transition:opacity .4s .6s,transform .4s .6s}
+.pen.left .note{left:auto;right:100%;margin:0 6px 0 0;transform-origin:right bottom;transform:rotate(5deg)}
+.pen.wait path{stroke-dashoffset:1}
+.pen.wait .note{opacity:0;transform:rotate(-6deg) translateY(4px)}
+@media (max-width:640px){.pen .note{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.hl,.pen path,.pen .note{transition:none}.chart path.loss,.chart .pt{transition:none}}
 </style>
 </head>
 <body>
 
-<article class="sheet">
+<div class="book" id="book"><div class="leaf">
+<article class="sheet" id="front">
   <div class="stamp">atul1226.in/preprint · v2 · 2 Dec 2026 · [cs.LG]</div>
 
   <header class="tb">
-    <div class="venue">Preprint · Under review by recruiters</div>
+    <div class="venue" id="venue">Preprint · Under review by recruiters</div>
     <h1>Turning Raw Data into Decisions: A Portfolio of Analytics, Machine Learning and Web Systems</h1>
     <div class="auth">Atul Pandey<sup>1,*</sup></div>
     <div class="aff"><sup>1</sup>Indian Institute of Technology Madras &nbsp;·&nbsp; Dhanbad, Jharkhand, India</div>
     <div class="tblinks">
-      <a href="Resume.pdf" target="_blank" rel="noopener">[PDF] Resume</a>
+      <a href="Resume.pdf" target="_blank" rel="noopener" id="toresume">[PDF] Resume</a>
       <a href="https://github.com/22f2000145" target="_blank" rel="noopener">[Code] GitHub</a>
       <a href="#bibtex">[Cite]</a>
     </div>
@@ -106,7 +175,7 @@ td.num{text-align:right;font-family:var(--mono);font-size:14px}
 
   <section class="abstract">
     <h2>Abstract</h2>
-    <p>We present Atul Pandey, a Data Science student at IIT Madras with hands-on experience in data analytics, machine learning, ETL pipelines and web development. Across five internships, the subject handled real-world datasets, automated workflows and delivered insights that supported business decisions. We show that the subject reliably turns raw data into useful findings, and builds clean, developer-friendly applications with Python and modern web tools. On a 198K-row text classification task, the method reaches a <b>Macro F1 of 0.83187</b> <span class="cite" data-ref="2">[2]</span>.</p>
+    <p>We present Atul Pandey, a Data Science student at IIT Madras with hands-on experience in data analytics, machine learning, ETL pipelines and web development. Across <span class="pen u" data-note="5?! impressive">five internships</span>, the subject handled real-world datasets, automated workflows and delivered insights that supported business decisions. We show that the subject reliably turns raw data into useful findings, and builds clean, developer-friendly applications with Python and modern web tools. On a 198K-row text classification task, the method reaches a <mark class="hl"><b>Macro F1 of 0.83187</b></mark> <span class="cite" data-ref="2">[2]</span>.</p>
   </section>
   <p class="kw"><b>Keywords:</b> machine learning, data analytics, ETL, NLP, data engineering, full-stack development, Flask, Vue.js, AWS</p>
 
@@ -133,7 +202,7 @@ td.num{text-align:right;font-family:var(--mono);font-size:14px}
     <caption><b>Table 2.</b> Projects and reported results. Best reported metric in bold.</caption>
     <thead><tr><th>Project</th><th>Type</th><th>Stack</th><th style="text-align:right">Result</th></tr></thead>
     <tbody>
-      <tr><td>Comment Category Prediction <span class="cite" data-ref="2">[2]</span></td><td>ML</td><td>LightGBM, TF-IDF</td><td class="num best">F1 0.83187</td></tr>
+      <tr><td>Comment Category Prediction <span class="cite" data-ref="2">[2]</span></td><td>ML</td><td>LightGBM, TF-IDF</td><td class="num best"><span class="pen c left" data-note="strong!">F1 0.83187</span></td></tr>
       <tr><td>Trekking Management System V2 <span class="cite" data-ref="1">[1]</span></td><td>Full stack</td><td>Flask, Vue.js, Celery, Redis</td><td class="num">—</td></tr>
       <tr><td>Hospital Management System <span class="cite" data-ref="3">[3]</span></td><td>Full stack</td><td>Flask, SQLAlchemy</td><td class="num">—</td></tr>
       <tr><td>Operational Efficiency Optimization <span class="cite" data-ref="4">[4]</span></td><td>Analytics</td><td>Python, forecasting</td><td class="num">—</td></tr>
@@ -141,19 +210,35 @@ td.num{text-align:right;font-family:var(--mono);font-size:14px}
   </table></div>
 
   <h3><span class="n">3.1</span>Comment Category Prediction</h3>
-  <p>An end-to-end pipeline for multi-class text classification on about 198K rows of mixed text and numeric data. Features include log transforms, vote ratios, temporal features and word- and character-level TF-IDF n-grams. Severe class imbalance (55% vs 4%) was handled during training. LightGBM reached a Macro F1 of <b>0.83187</b> <span class="cite" data-ref="2">[2]</span>.</p>
+  <p>An end-to-end pipeline for multi-class text classification on <mark class="hl">about 198K rows</mark> of mixed text and numeric data. Features include log transforms, vote ratios, temporal features and word- and character-level TF-IDF n-grams. Severe class imbalance (55% vs 4%) was handled during training. LightGBM reached a Macro F1 of <b>0.83187</b> <span class="cite" data-ref="2">[2]</span>.</p>
 
   <h3><span class="n">3.2</span>Trekking Management System V2</h3>
-  <p>A role-based web application for trek bookings, guide assignments and payment verification. The Flask REST backend is decoupled from a Vue.js frontend. Redis provides caching, Celery runs scheduled background jobs, and admin-gated access controls each role <span class="cite" data-ref="1">[1]</span>.</p>
+  <p>A role-based web application for trek bookings, guide assignments and payment verification. <mark class="hl">The Flask REST backend is decoupled from a Vue.js frontend.</mark> <span class="pen u" data-note="production-grade">Redis</span> provides caching, Celery runs scheduled background jobs, and admin-gated access controls each role <span class="cite" data-ref="1">[1]</span>.</p>
 
   <h3><span class="n">3.3</span>Hospital Management System</h3>
-  <p>A full-stack application that digitises hospital operations, manages patient records and centralises admin workflows. A database-driven design improved data accuracy and cut manual errors <span class="cite" data-ref="3">[3]</span>.</p>
+  <p>A full-stack application that digitises hospital operations, manages patient records and centralises admin workflows. A <mark class="hl">database-driven design improved data accuracy</mark> and cut manual errors <span class="cite" data-ref="3">[3]</span>.</p>
 
   <h3><span class="n">3.4</span>Operational Efficiency Optimization</h3>
-  <p>An analysis of sales, inventory and cost data to explain stagnant profits. It found utilisation gaps and seasonal trends, and proposed demand forecasting and cost optimisation strategies <span class="cite" data-ref="4">[4]</span>.</p>
+  <p>An analysis of sales, inventory and cost data to explain stagnant profits. It found <mark class="hl">utilisation gaps and seasonal trends</mark>, and proposed demand forecasting and cost optimisation strategies <span class="cite" data-ref="4">[4]</span>.</p>
 
   <h2 id="related"><span class="n">4</span>Related Work</h2>
-  <p>The subject's prior work in industry, most recent first:</p>
+  <p>The subject's prior work in industry, most recent first. Figure 1 shows the same roles, newest at the top.</p>
+  <figure class="chart" id="loss">
+    <svg viewBox="0 0 640 340" role="img" aria-label="Chart with the newest internship at the top: accuracy rises from Course Hero at the bottom to Vanel Tech at the top">
+      <line class="grid" x1="60" y1="40" x2="620" y2="40"/><line class="grid" x1="60" y1="100" x2="620" y2="100"/><line class="grid" x1="60" y1="160" x2="620" y2="160"/><line class="grid" x1="60" y1="220" x2="620" y2="220"/><line class="grid" x1="60" y1="280" x2="620" y2="280"/>
+      <line class="ax" x1="60" y1="16" x2="60" y2="306"/><line class="ax" x1="60" y1="306" x2="620" y2="306"/>
+      <text class="lab" x="52" y="44" text-anchor="end">new</text><text class="lab" x="52" y="284" text-anchor="end">old</text>
+      <text class="lab" x="620" y="328" text-anchor="end">accuracy →</text>
+      <path class="area" d="M120,280 C170,265 190,225 230,220 S300,170 340,160 S420,110 450,100 S530,52 560,40 L60,40 L60,280 Z"/>
+      <path class="loss" pathLength="1" d="M120,280 C170,265 190,225 230,220 S300,170 340,160 S420,110 450,100 S530,52 560,40"/>
+      <g class="pt now" style="transition-delay:1.6s"><circle cx="560" cy="40" r="7"/><text x="546" y="45" text-anchor="end">Vanel Tech</text></g>
+      <g class="pt" style="transition-delay:1.25s"><circle cx="450" cy="100" r="6"/><text x="464" y="105">Eat English</text></g>
+      <g class="pt" style="transition-delay:.9s"><circle cx="340" cy="160" r="6"/><text x="354" y="165">College Dunia</text></g>
+      <g class="pt" style="transition-delay:.55s"><circle cx="230" cy="220" r="6"/><text x="244" y="225">Al Shajarah</text></g>
+      <g class="pt" style="transition-delay:.2s"><circle cx="120" cy="280" r="6"/><text x="134" y="285">Course Hero</text></g>
+    </svg>
+    <figcaption><b>Figure 1.</b> Newest internship at the top. Accuracy grows with each role. Illustrative curve, not measured values.</figcaption>
+  </figure>
   <ul class="rw">
     <li><span class="k">4.1</span><span><b>Data Scraping &amp; ETL Intern</b>, Vanel Tech India Pvt. Ltd. Automated data extraction and ETL pipelines, kept data confidential, and prepared analytical reports for internal teams.</span></li>
     <li><span class="k">4.2</span><span><b>Data Analytics Intern</b>, Eat English. Tracked student engagement, analysed learning patterns and supported personalised learning paths.</span></li>
@@ -167,7 +252,7 @@ td.num{text-align:right;font-family:var(--mono);font-size:14px}
     <caption><b>Table 3.</b> Education.</caption>
     <thead><tr><th>Degree</th><th>Institution</th><th style="text-align:right">Years</th></tr></thead>
     <tbody>
-      <tr><td>BS, Data Science and Applications</td><td>IIT Madras</td><td class="num">2022–2027</td></tr>
+      <tr><td>BS, Data Science and Applications</td><td><span class="pen c" data-note="IIT ✓">IIT Madras</span></td><td class="num">2022–2027</td></tr>
       <tr><td>BSc, Chemistry</td><td>Binod Bihari Mahto Koylanchal University, Dhanbad</td><td class="num">2021–2024</td></tr>
       <tr><td>Intermediate</td><td>Kids Garden Senior Secondary School, Dhanbad</td><td class="num">2021</td></tr>
     </tbody>
@@ -201,14 +286,95 @@ td.num{text-align:right;font-family:var(--mono);font-size:14px}
     <div>© 2026 Atul Pandey. Typeset in Source Serif.</div>
   </div>
   <div class="pg">1</div>
+  <button class="curl" id="curl" aria-label="Turn to page 2: resume"><span>p. 2 →</span></button>
 </article>
+<section class="back" id="back" aria-label="Resume">
+  <div class="backbar">
+    <h2>Appendix A · Curriculum Vitae</h2>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="flipback">← Back to paper</button>
+      <a class="btn" href="Resume.pdf" target="_blank" rel="noopener" download>Download PDF</a>
+    </div>
+  </div>
+  <iframe class="pdf" id="pdf" title="Atul Pandey resume (PDF)" loading="lazy" data-src="Resume.pdf"></iframe>
+  <p class="pdfnote">PDF not showing? <a href="Resume.pdf" target="_blank" rel="noopener">Open the resume in a new tab</a>.</p>
+  <div class="pg">2</div>
+</section>
+</div></div>
 
 <script>
-// citation clicks highlight the matching reference
-document.querySelectorAll('.cite').forEach(c=>c.addEventListener('click',()=>{
+const REFS={
+  1:{t:"22f2000145/Trekking-Management-System-V2",d:"MAD2 project on trekking management.",lang:"JavaScript · Python",m:"★ 0"},
+  2:{t:"22f2000145/Comment-Category-Prediction-using-ML",d:"Multi-class text classification with LightGBM and TF-IDF.",lang:"Jupyter Notebook",m:"★ 1"},
+  3:{t:"22f2000145/hospital-management-system-v1",d:"Manages a hospital's day-to-day work more efficiently.",lang:"HTML · Python",m:"★ 0"},
+  4:{t:"22f2000145/Capstone_project",d:"BDM capstone: analysis of a mid-size business's real data, with insights.",lang:"Data analysis",m:"★ 1"},
+  5:{t:"AWS Cloud Foundations",d:"Credential issued by Amazon Web Services.",lang:"Credly badge",m:""},
+  6:{t:"AWS Academy Graduate: Data Engineering",d:"Training badge from AWS Academy.",lang:"Credly badge",m:""}
+};
+const card=document.createElement('div');card.className='cc';card.setAttribute('role','tooltip');document.body.appendChild(card);
+let openFor=null;
+function showCard(c){
+  const r=REFS[c.dataset.ref];if(!r)return;
+  const a=document.querySelector('#r'+c.dataset.ref+' a');
+  card.innerHTML='<div class="t"></div><div class="d"></div><div class="m"><span class="lang"></span><span class="s"></span></div>'+(a?'<a class="go" target="_blank" rel="noopener">Open ↗</a>':'');
+  card.querySelector('.t').textContent='['+c.dataset.ref+'] '+r.t;card.querySelector('.d').textContent=r.d;
+  card.querySelector('.lang').textContent=r.lang;card.querySelector('.s').textContent=r.m;
+  if(a)card.querySelector('.go').href=a.href;
+  const b=c.getBoundingClientRect(),w=Math.min(300,innerWidth-40);
+  let L=b.left+scrollX+b.width/2-w/2;L=Math.max(scrollX+16,Math.min(L,scrollX+innerWidth-w-16));
+  card.style.left=L+'px';card.style.top=(b.bottom+scrollY+8)+'px';card.classList.add('on');openFor=c;
+}
+function hideCard(){card.classList.remove('on');openFor=null}
+let overCard=false;card.addEventListener('pointerenter',()=>overCard=true);card.addEventListener('pointerleave',()=>{overCard=false;hideCard()});
+document.querySelectorAll('.cite').forEach(c=>{
+  c.tabIndex=0;c.setAttribute('role','button');
+  c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showCard(c)});
+  c.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')setTimeout(()=>{if(!overCard&&openFor===c)hideCard()},120)});
+  c.addEventListener('focus',()=>showCard(c));c.addEventListener('blur',()=>setTimeout(()=>{if(!overCard)hideCard()},150));
+});
+document.addEventListener('pointerdown',e=>{if(openFor&&!card.contains(e.target)&&!e.target.closest('.cite'))hideCard()});
+// citation clicks: touch shows the card first, a second tap (or a mouse click) jumps to the reference
+document.querySelectorAll('.cite').forEach(c=>c.addEventListener('click',e=>{
+  if(e.pointerType&&e.pointerType!=='mouse'&&openFor!==c){showCard(c);return}
+  hideCard();
   const r=document.getElementById('r'+c.dataset.ref);if(!r)return;
   r.scrollIntoView({behavior:'smooth',block:'center'});r.classList.add('on');setTimeout(()=>r.classList.remove('on'),1800);
 }));
+// page flip to the resume
+(function(){
+  const book=document.getElementById('book'),pdf=document.getElementById('pdf');
+  function flip(on){
+    if(on&&!pdf.src)pdf.src=pdf.dataset.src;
+    book.classList.toggle('flipped',on);hideCard();
+    book.scrollIntoView({behavior:'smooth',block:'start'});
+    (on?document.getElementById('flipback'):document.getElementById('toresume')).focus({preventScroll:true});
+  }
+  document.getElementById('toresume').addEventListener('click',e=>{e.preventDefault();flip(true)});
+  document.getElementById('curl').addEventListener('click',()=>flip(true));
+  document.getElementById('flipback').addEventListener('click',()=>flip(false));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&book.classList.contains('flipped'))flip(false)});
+})();
+// margin notes, highlighter and chart: everything is visible without JS; with JS they wait and play in view
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS='http://www.w3.org/2000/svg';
+  document.querySelectorAll('.pen').forEach(p=>{
+    const svg=document.createElementNS(NS,'svg'),path=document.createElementNS(NS,'path');
+    svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+    path.setAttribute('d',p.classList.contains('u')
+      ?'M1,60 C20,30 35,85 52,55 S82,30 99,58'
+      :'M8,22 C30,-4 86,0 97,40 C104,78 60,104 24,94 C-6,84 -2,40 18,18 C26,10 36,8 44,8');
+    path.setAttribute('pathLength','1');svg.appendChild(path);p.appendChild(svg);
+    const n=document.createElement('span');n.className='note';n.textContent=p.dataset.note;n.setAttribute('aria-hidden','true');p.appendChild(n);
+  });  if(reduce||!('IntersectionObserver' in window))return;
+  const els=[...document.querySelectorAll('.hl,.pen,.chart')];
+  els.forEach(e=>e.classList.add('wait'));
+  const io=new IntersectionObserver(es=>es.forEach(en=>{
+    if(!en.isIntersecting)return;const e=en.target;io.unobserve(e);
+    setTimeout(()=>e.classList.remove('wait'),150);
+  }),{threshold:.9,rootMargin:'0px 0px -12% 0px'});
+  els.forEach(e=>io.observe(e));
+})();
 document.getElementById('copy').addEventListener('click',async e=>{
   const t=document.getElementById('bibtxt').innerText.replace(/^Copy\s*/,'');
   try{await navigator.clipboard.writeText(t);e.target.textContent='Copied'}catch{
