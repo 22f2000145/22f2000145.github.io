@@ -89,7 +89,7 @@ td.num{text-align:right;font-family:var(--mono);font-size:14px}
 
 /* (12) page flip: paper on the front, resume on the back */
 .book{max-width:780px;margin:0 auto;perspective:2400px}
-.leaf{display:grid;transition:transform 1s cubic-bezier(.6,.05,.25,1);transform-style:preserve-3d;transform-origin:left center}
+.leaf{display:grid;transition:transform 1s cubic-bezier(.6,.05,.25,1);transform-style:preserve-3d;transform-origin:center center}
 .leaf>.sheet,.leaf>.back{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .back{transform:rotateY(180deg);background:var(--paper);padding:clamp(20px,5vw,56px);box-shadow:0 12px 40px rgba(0,0,0,.08);display:grid;gap:14px;align-content:start}
 .book.flipped .leaf{transform:rotateY(-180deg)}
